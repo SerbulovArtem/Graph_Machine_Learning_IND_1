@@ -1,0 +1,75 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "src"
+version = "0.0.1"
+description = "Graph Machine Learning for Integrated Crisis Early Warning System and User Preference-aware Fake News Detection"
+authors = [
+  { name = "Artem Serbulov" },
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License"
+]
+dependencies = [
+    "ipython",
+    "jupyterlab",
+    "loguru",
+    "matplotlib",
+    "mkdocs",
+    "notebook",
+    "numpy",
+    "pandas",
+    "pip",
+    "pre-commit",
+    "pytest",
+    "python-dotenv",
+    "ruff",
+    "scikit-learn",
+    "tqdm",
+    "typer",
+    "pyvis",
+    "polars",
+    "gdown",
+    "torch-geometric",
+    "torch",
+    "dgl",
+    "torchdata"
+]
+requires-python = "~=3.12.0"
+
+[project.optional-dependencies]
+geometric = ["torch-geometric"]
+
+[tool.ruff]
+line-length = 99
+src = ["src", "fake_news"]
+include = ["pyproject.toml", "src/**/*.py", "fake_news/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "fake_news"]
+force-sort-within-sections = true
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [
+  ".git",
+  ".venv",
+  "data",
+  "docs",
+  "models",
+  "notebooks",
+  "reports",
+]
+

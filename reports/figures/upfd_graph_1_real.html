@@ -1,0 +1,220 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1>UPFD gossipcop | split=train | graph label: real (1)</h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 900px;
+                 background-color: #1a1a1a;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 900px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#ffb703", "id": 0, "label": "NEWS: 0", "shape": "dot", "size": 38, "title": "Graph label: real (1)\nRole: NEWS\nNode: 0\nDegree: 38"}, {"color": "#8ecae6", "id": 1, "label": "USER: 1", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 1\nDegree: 1"}, {"color": "#8ecae6", "id": 2, "label": "USER: 2", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 2\nDegree: 1"}, {"color": "#8ecae6", "id": 3, "label": "USER: 3", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 3\nDegree: 1"}, {"color": "#8ecae6", "id": 4, "label": "USER: 4", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 4\nDegree: 1"}, {"color": "#8ecae6", "id": 5, "label": "USER: 5", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 5\nDegree: 1"}, {"color": "#8ecae6", "id": 6, "label": "USER: 6", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 6\nDegree: 1"}, {"color": "#8ecae6", "id": 7, "label": "USER: 7", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 7\nDegree: 1"}, {"color": "#8ecae6", "id": 8, "label": "USER: 8", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 8\nDegree: 1"}, {"color": "#8ecae6", "id": 9, "label": "USER: 9", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 9\nDegree: 1"}, {"color": "#8ecae6", "id": 10, "label": "USER: 10", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 10\nDegree: 1"}, {"color": "#8ecae6", "id": 11, "label": "USER: 11", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 11\nDegree: 1"}, {"color": "#8ecae6", "id": 12, "label": "USER: 12", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 12\nDegree: 1"}, {"color": "#8ecae6", "id": 13, "label": "USER: 13", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 13\nDegree: 1"}, {"color": "#8ecae6", "id": 14, "label": "USER: 14", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 14\nDegree: 1"}, {"color": "#8ecae6", "id": 15, "label": "USER: 15", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 15\nDegree: 3"}, {"color": "#8ecae6", "id": 16, "label": "USER: 16", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 16\nDegree: 1"}, {"color": "#8ecae6", "id": 17, "label": "USER: 17", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 17\nDegree: 3"}, {"color": "#8ecae6", "id": 18, "label": "USER: 18", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 18\nDegree: 1"}, {"color": "#8ecae6", "id": 19, "label": "USER: 19", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 19\nDegree: 1"}, {"color": "#8ecae6", "id": 20, "label": "USER: 20", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 20\nDegree: 1"}, {"color": "#8ecae6", "id": 21, "label": "USER: 21", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 21\nDegree: 1"}, {"color": "#8ecae6", "id": 22, "label": "USER: 22", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 22\nDegree: 5"}, {"color": "#8ecae6", "id": 23, "label": "USER: 23", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 23\nDegree: 2"}, {"color": "#8ecae6", "id": 24, "label": "USER: 24", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 24\nDegree: 1"}, {"color": "#8ecae6", "id": 25, "label": "USER: 25", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 25\nDegree: 1"}, {"color": "#8ecae6", "id": 26, "label": "USER: 26", "shape": "dot", "size": 9, "title": "Graph label: real (1)\nRole: USER\nNode: 26\nDegree: 9"}, {"color": "#8ecae6", "id": 27, "label": "USER: 27", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 27\nDegree: 4"}, {"color": "#8ecae6", "id": 28, "label": "USER: 28", "shape": "dot", "size": 35, "title": "Graph label: real (1)\nRole: USER\nNode: 28\nDegree: 35"}, {"color": "#8ecae6", "id": 29, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 29\nDegree: 1"}, {"color": "#8ecae6", "id": 30, "label": "USER: 30", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 30\nDegree: 2"}, {"color": "#8ecae6", "id": 31, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 31\nDegree: 1"}, {"color": "#8ecae6", "id": 32, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 32\nDegree: 1"}, {"color": "#8ecae6", "id": 33, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 33\nDegree: 1"}, {"color": "#8ecae6", "id": 34, "label": "USER: 34", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 34\nDegree: 3"}, {"color": "#8ecae6", "id": 35, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 35\nDegree: 1"}, {"color": "#8ecae6", "id": 36, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 36\nDegree: 1"}, {"color": "#8ecae6", "id": 37, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 37\nDegree: 1"}, {"color": "#8ecae6", "id": 38, "label": "USER: 38", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 38\nDegree: 5"}, {"color": "#8ecae6", "id": 39, "label": "USER: 39", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 39\nDegree: 2"}, {"color": "#8ecae6", "id": 40, "label": "USER: 40", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 40\nDegree: 2"}, {"color": "#8ecae6", "id": 41, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 41\nDegree: 1"}, {"color": "#8ecae6", "id": 42, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 42\nDegree: 1"}, {"color": "#8ecae6", "id": 43, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 43\nDegree: 1"}, {"color": "#8ecae6", "id": 44, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 44\nDegree: 1"}, {"color": "#8ecae6", "id": 45, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 45\nDegree: 1"}, {"color": "#8ecae6", "id": 46, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 46\nDegree: 1"}, {"color": "#8ecae6", "id": 47, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 47\nDegree: 1"}, {"color": "#8ecae6", "id": 48, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 48\nDegree: 1"}, {"color": "#8ecae6", "id": 49, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 49\nDegree: 1"}, {"color": "#8ecae6", "id": 50, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 50\nDegree: 1"}, {"color": "#8ecae6", "id": 51, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 51\nDegree: 1"}, {"color": "#8ecae6", "id": 52, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 52\nDegree: 1"}, {"color": "#8ecae6", "id": 53, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 53\nDegree: 1"}, {"color": "#8ecae6", "id": 54, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 54\nDegree: 1"}, {"color": "#8ecae6", "id": 55, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 55\nDegree: 1"}, {"color": "#8ecae6", "id": 56, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 56\nDegree: 1"}, {"color": "#8ecae6", "id": 57, "label": "USER: 57", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 57\nDegree: 2"}, {"color": "#8ecae6", "id": 58, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 58\nDegree: 1"}, {"color": "#8ecae6", "id": 59, "label": "USER: 59", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 59\nDegree: 2"}, {"color": "#8ecae6", "id": 60, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 60\nDegree: 1"}, {"color": "#8ecae6", "id": 61, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 61\nDegree: 1"}, {"color": "#8ecae6", "id": 62, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 62\nDegree: 1"}, {"color": "#8ecae6", "id": 63, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 63\nDegree: 1"}, {"color": "#8ecae6", "id": 64, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 64\nDegree: 1"}, {"color": "#8ecae6", "id": 65, "label": "USER: 65", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 65\nDegree: 4"}, {"color": "#8ecae6", "id": 66, "label": "USER: 66", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 66\nDegree: 2"}, {"color": "#8ecae6", "id": 67, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 67\nDegree: 1"}, {"color": "#8ecae6", "id": 68, "label": "USER: 68", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 68\nDegree: 2"}, {"color": "#8ecae6", "id": 69, "label": "USER: 69", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 69\nDegree: 2"}, {"color": "#8ecae6", "id": 70, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 70\nDegree: 1"}, {"color": "#8ecae6", "id": 71, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 71\nDegree: 1"}, {"color": "#8ecae6", "id": 72, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 72\nDegree: 1"}, {"color": "#8ecae6", "id": 73, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 73\nDegree: 1"}, {"color": "#8ecae6", "id": 74, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 74\nDegree: 1"}, {"color": "#8ecae6", "id": 75, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 75\nDegree: 1"}, {"color": "#8ecae6", "id": 76, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 76\nDegree: 1"}, {"color": "#8ecae6", "id": 77, "label": "USER: 77", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 77\nDegree: 3"}, {"color": "#8ecae6", "id": 78, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 78\nDegree: 1"}, {"color": "#8ecae6", "id": 79, "label": "USER: 79", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 79\nDegree: 3"}, {"color": "#8ecae6", "id": 80, "label": "USER: 80", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 80\nDegree: 2"}, {"color": "#8ecae6", "id": 81, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 81\nDegree: 1"}, {"color": "#8ecae6", "id": 82, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 82\nDegree: 1"}, {"color": "#8ecae6", "id": 83, "label": "USER: 83", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 83\nDegree: 5"}, {"color": "#8ecae6", "id": 84, "label": "USER: 84", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 84\nDegree: 2"}, {"color": "#8ecae6", "id": 85, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 85\nDegree: 1"}, {"color": "#8ecae6", "id": 86, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 86\nDegree: 1"}, {"color": "#8ecae6", "id": 87, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 87\nDegree: 1"}, {"color": "#8ecae6", "id": 88, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 88\nDegree: 1"}, {"color": "#8ecae6", "id": 89, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 89\nDegree: 1"}, {"color": "#8ecae6", "id": 90, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 90\nDegree: 1"}, {"color": "#8ecae6", "id": 91, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 91\nDegree: 1"}, {"color": "#8ecae6", "id": 92, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 92\nDegree: 1"}, {"color": "#8ecae6", "id": 93, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 93\nDegree: 1"}, {"color": "#8ecae6", "id": 94, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 94\nDegree: 1"}, {"color": "#8ecae6", "id": 95, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 95\nDegree: 1"}, {"color": "#8ecae6", "id": 96, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 96\nDegree: 1"}, {"color": "#8ecae6", "id": 97, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 97\nDegree: 1"}, {"color": "#8ecae6", "id": 98, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 98\nDegree: 1"}, {"color": "#8ecae6", "id": 99, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 99\nDegree: 1"}, {"color": "#8ecae6", "id": 100, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 100\nDegree: 1"}, {"color": "#8ecae6", "id": 101, "label": "USER: 101", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 101\nDegree: 2"}, {"color": "#8ecae6", "id": 102, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 102\nDegree: 1"}, {"color": "#8ecae6", "id": 103, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 103\nDegree: 1"}, {"color": "#8ecae6", "id": 104, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 104\nDegree: 1"}, {"color": "#8ecae6", "id": 105, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 105\nDegree: 1"}, {"color": "#8ecae6", "id": 106, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 106\nDegree: 1"}, {"color": "#8ecae6", "id": 107, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 107\nDegree: 1"}, {"color": "#8ecae6", "id": 108, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 108\nDegree: 1"}, {"color": "#8ecae6", "id": 109, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 109\nDegree: 1"}, {"color": "#8ecae6", "id": 110, "label": "USER: 110", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 110\nDegree: 2"}, {"color": "#8ecae6", "id": 111, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 111\nDegree: 1"}, {"color": "#8ecae6", "id": 112, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 112\nDegree: 1"}, {"color": "#8ecae6", "id": 113, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 113\nDegree: 1"}, {"color": "#8ecae6", "id": 114, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 114\nDegree: 1"}, {"color": "#8ecae6", "id": 115, "label": "USER: 115", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 115\nDegree: 2"}, {"color": "#8ecae6", "id": 116, "label": "USER: 116", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 116\nDegree: 2"}, {"color": "#8ecae6", "id": 117, "label": "USER: 117", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 117\nDegree: 2"}, {"color": "#8ecae6", "id": 118, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 118\nDegree: 1"}, {"color": "#8ecae6", "id": 119, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 119\nDegree: 1"}, {"color": "#8ecae6", "id": 120, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 120\nDegree: 1"}, {"color": "#8ecae6", "id": 121, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 121\nDegree: 1"}, {"color": "#8ecae6", "id": 122, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 122\nDegree: 1"}, {"color": "#8ecae6", "id": 123, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 123\nDegree: 1"}, {"color": "#8ecae6", "id": 124, "label": " ", "shape": "dot", "size": 8, "title": "Graph label: real (1)\nRole: USER\nNode: 124\nDegree: 1"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": 0, "to": 1}, {"arrows": "to", "from": 0, "to": 2}, {"arrows": "to", "from": 0, "to": 3}, {"arrows": "to", "from": 0, "to": 4}, {"arrows": "to", "from": 0, "to": 5}, {"arrows": "to", "from": 0, "to": 6}, {"arrows": "to", "from": 0, "to": 7}, {"arrows": "to", "from": 0, "to": 8}, {"arrows": "to", "from": 0, "to": 9}, {"arrows": "to", "from": 0, "to": 10}, {"arrows": "to", "from": 0, "to": 11}, {"arrows": "to", "from": 0, "to": 12}, {"arrows": "to", "from": 0, "to": 13}, {"arrows": "to", "from": 0, "to": 14}, {"arrows": "to", "from": 0, "to": 15}, {"arrows": "to", "from": 0, "to": 16}, {"arrows": "to", "from": 0, "to": 17}, {"arrows": "to", "from": 0, "to": 18}, {"arrows": "to", "from": 0, "to": 19}, {"arrows": "to", "from": 0, "to": 20}, {"arrows": "to", "from": 0, "to": 21}, {"arrows": "to", "from": 0, "to": 22}, {"arrows": "to", "from": 0, "to": 23}, {"arrows": "to", "from": 0, "to": 24}, {"arrows": "to", "from": 0, "to": 25}, {"arrows": "to", "from": 0, "to": 26}, {"arrows": "to", "from": 0, "to": 27}, {"arrows": "to", "from": 0, "to": 28}, {"arrows": "to", "from": 0, "to": 29}, {"arrows": "to", "from": 0, "to": 30}, {"arrows": "to", "from": 0, "to": 31}, {"arrows": "to", "from": 0, "to": 32}, {"arrows": "to", "from": 0, "to": 33}, {"arrows": "to", "from": 0, "to": 34}, {"arrows": "to", "from": 0, "to": 35}, {"arrows": "to", "from": 0, "to": 36}, {"arrows": "to", "from": 0, "to": 37}, {"arrows": "to", "from": 0, "to": 38}, {"arrows": "to", "from": 15, "to": 39}, {"arrows": "to", "from": 15, "to": 40}, {"arrows": "to", "from": 17, "to": 43}, {"arrows": "to", "from": 17, "to": 44}, {"arrows": "to", "from": 22, "to": 45}, {"arrows": "to", "from": 22, "to": 46}, {"arrows": "to", "from": 22, "to": 47}, {"arrows": "to", "from": 22, "to": 48}, {"arrows": "to", "from": 23, "to": 49}, {"arrows": "to", "from": 26, "to": 50}, {"arrows": "to", "from": 26, "to": 51}, {"arrows": "to", "from": 26, "to": 52}, {"arrows": "to", "from": 26, "to": 53}, {"arrows": "to", "from": 26, "to": 54}, {"arrows": "to", "from": 26, "to": 55}, {"arrows": "to", "from": 26, "to": 56}, {"arrows": "to", "from": 26, "to": 57}, {"arrows": "to", "from": 27, "to": 59}, {"arrows": "to", "from": 27, "to": 60}, {"arrows": "to", "from": 27, "to": 61}, {"arrows": "to", "from": 28, "to": 63}, {"arrows": "to", "from": 28, "to": 64}, {"arrows": "to", "from": 28, "to": 65}, {"arrows": "to", "from": 28, "to": 66}, {"arrows": "to", "from": 28, "to": 67}, {"arrows": "to", "from": 28, "to": 68}, {"arrows": "to", "from": 28, "to": 69}, {"arrows": "to", "from": 28, "to": 70}, {"arrows": "to", "from": 28, "to": 71}, {"arrows": "to", "from": 28, "to": 72}, {"arrows": "to", "from": 28, "to": 73}, {"arrows": "to", "from": 28, "to": 74}, {"arrows": "to", "from": 28, "to": 75}, {"arrows": "to", "from": 28, "to": 76}, {"arrows": "to", "from": 28, "to": 77}, {"arrows": "to", "from": 28, "to": 78}, {"arrows": "to", "from": 28, "to": 79}, {"arrows": "to", "from": 28, "to": 80}, {"arrows": "to", "from": 28, "to": 81}, {"arrows": "to", "from": 28, "to": 82}, {"arrows": "to", "from": 28, "to": 83}, {"arrows": "to", "from": 28, "to": 84}, {"arrows": "to", "from": 28, "to": 85}, {"arrows": "to", "from": 28, "to": 86}, {"arrows": "to", "from": 28, "to": 87}, {"arrows": "to", "from": 28, "to": 88}, {"arrows": "to", "from": 28, "to": 89}, {"arrows": "to", "from": 28, "to": 90}, {"arrows": "to", "from": 28, "to": 91}, {"arrows": "to", "from": 28, "to": 92}, {"arrows": "to", "from": 28, "to": 93}, {"arrows": "to", "from": 28, "to": 94}, {"arrows": "to", "from": 28, "to": 95}, {"arrows": "to", "from": 28, "to": 96}, {"arrows": "to", "from": 30, "to": 115}, {"arrows": "to", "from": 34, "to": 119}, {"arrows": "to", "from": 34, "to": 120}, {"arrows": "to", "from": 38, "to": 121}, {"arrows": "to", "from": 38, "to": 122}, {"arrows": "to", "from": 38, "to": 123}, {"arrows": "to", "from": 38, "to": 124}, {"arrows": "to", "from": 39, "to": 41}, {"arrows": "to", "from": 40, "to": 42}, {"arrows": "to", "from": 57, "to": 58}, {"arrows": "to", "from": 59, "to": 62}, {"arrows": "to", "from": 65, "to": 97}, {"arrows": "to", "from": 65, "to": 98}, {"arrows": "to", "from": 65, "to": 99}, {"arrows": "to", "from": 66, "to": 100}, {"arrows": "to", "from": 68, "to": 101}, {"arrows": "to", "from": 69, "to": 103}, {"arrows": "to", "from": 77, "to": 104}, {"arrows": "to", "from": 77, "to": 105}, {"arrows": "to", "from": 79, "to": 106}, {"arrows": "to", "from": 79, "to": 107}, {"arrows": "to", "from": 80, "to": 108}, {"arrows": "to", "from": 83, "to": 109}, {"arrows": "to", "from": 83, "to": 110}, {"arrows": "to", "from": 83, "to": 111}, {"arrows": "to", "from": 83, "to": 112}, {"arrows": "to", "from": 84, "to": 114}, {"arrows": "to", "from": 101, "to": 102}, {"arrows": "to", "from": 110, "to": 113}, {"arrows": "to", "from": 115, "to": 116}, {"arrows": "to", "from": 116, "to": 117}, {"arrows": "to", "from": 117, "to": 118}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"forceAtlas2Based": {"gravitationalConstant": -50}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
